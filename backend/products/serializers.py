@@ -25,7 +25,7 @@ class ProductListSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             "id", "name", "slug", "category", "image", "rating",
-            "reviews_count", "badge", "is_active", "weight_options", "total_stock",
+            "reviews_count", "badge", "is_active", "is_premium", "weight_options", "total_stock",
         ]
 
 
@@ -41,7 +41,7 @@ class ProductDetailSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             "id", "name", "slug", "category", "description", "benefits", "image",
-            "rating", "reviews_count", "badge", "is_active", "weight_options",
+            "rating", "reviews_count", "badge", "is_active", "is_premium", "weight_options",
             "total_stock", "is_low_stock", "is_out_of_stock", "created_at", "updated_at",
         ]
 
@@ -54,7 +54,7 @@ class ProductWriteSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             "id", "name", "category", "description", "benefits", "image",
-            "rating", "reviews_count", "badge", "is_active", "weight_options",
+            "rating", "reviews_count", "badge", "is_active", "is_premium", "weight_options",
         ]
 
     def create(self, validated_data):

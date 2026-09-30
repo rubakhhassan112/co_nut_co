@@ -6,7 +6,7 @@ import ImageInput from '../components/ImageInput';
 
 const emptyForm = {
   name: '', category: '', description: '', benefits: '', image: '',
-  rating: 5, reviews_count: 0, badge: '', is_active: true,
+  rating: 5, reviews_count: 0, badge: '', is_active: true, is_premium: false,
   weight_options: [{ weight: '', price: '', stock_quantity: 0 }],
 };
 
@@ -49,6 +49,7 @@ export default function Products() {
       reviews_count: product.reviews_count,
       badge: product.badge,
       is_active: product.is_active,
+      is_premium: product.is_premium,
       weight_options: product.weight_options.length
         ? product.weight_options.map((o) => ({ weight: o.weight, price: o.price, stock_quantity: o.stock_quantity }))
         : [{ weight: '', price: '', stock_quantity: 0 }],
@@ -135,6 +136,9 @@ export default function Products() {
                   <td className="px-5 py-3 font-semibold text-slate-700 flex items-center gap-3">
                     {p.image && <img src={p.image} alt="" className="w-9 h-9 rounded-lg object-cover" />}
                     {p.name}
+                    {p.is_premium && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-600">Premium</span>
+                    )}
                   </td>
                   <td className="px-5 py-3 text-slate-400">{p.category}</td>
                   <td className="px-5 py-3">
@@ -194,10 +198,16 @@ export default function Products() {
               <textarea placeholder="Health benefits" value={form.benefits} onChange={(e) => setForm({ ...form, benefits: e.target.value })}
                 rows={2} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
 
-              <label className="flex items-center gap-2 text-sm text-slate-600">
-                <input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
-                Visible on storefront
-              </label>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                <label className="flex items-center gap-2 text-sm text-slate-600">
+                  <input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
+                  Visible on storefront
+                </label>
+                <label className="flex items-center gap-2 text-sm text-slate-600">
+                  <input type="checkbox" checked={form.is_premium} onChange={(e) => setForm({ ...form, is_premium: e.target.checked })} />
+                  Feature in "Our Premium Picks"
+                </label>
+              </div>
 
               <div className="space-y-2">
                 <div className="flex justify-between items-center">

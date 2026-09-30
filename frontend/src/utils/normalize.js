@@ -35,6 +35,7 @@ export function normalizeProduct(apiProduct) {
     reviewsCount: apiProduct.reviews_count,
     badge: apiProduct.badge,
     isActive: apiProduct.is_active,
+    isPremium: apiProduct.is_premium,
     weightOptions: (apiProduct.weight_options || []).map(normalizeWeightOption),
     totalStock: apiProduct.total_stock,
   };

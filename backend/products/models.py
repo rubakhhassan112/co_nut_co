@@ -36,6 +36,7 @@ class Product(models.Model):
     reviews_count = models.PositiveIntegerField(default=0)
     badge = models.CharField(max_length=50, blank=True)
     is_active = models.BooleanField(default=True)
+    is_premium = models.BooleanField(default=False, help_text="Featured in the storefront's 'Our Premium Picks' section.")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

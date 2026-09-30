@@ -8,7 +8,7 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
   const { products, categories, testimonials, faqs, loading, error } = useCatalog();
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
-  const featuredProducts = products.filter((product) => product.category === 'home-made').slice(0, 4);
+  const featuredProducts = products.filter((product) => product.isPremium).slice(0, 4);
 
   if (loading) {
     return (
@@ -138,6 +138,7 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
 
 
       {/* 3. Featured Products */}
+      {featuredProducts.length > 0 && (
       <section className="max-w 3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row justify-between items-end mb-10 gap-4">
           <div className="space-y-2">
@@ -230,8 +231,9 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
           })}
         </div>
       </section>
+      )}
 
-      
+
 
       {/* 5. Customer Testimonials */}
       <section className="max-w-10xl mx-auto px-4 sm:px-6 lg:px-8">

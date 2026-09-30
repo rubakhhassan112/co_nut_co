@@ -9,6 +9,7 @@ import Overview from './pages/Overview';
 import Products from './pages/Products';
 import Categories from './pages/Categories';
 import Orders from './pages/Orders';
+import Finance from './pages/Finance';
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
             <Route path="products" element={<Products />} />
             <Route path="categories" element={<Categories />} />
             <Route path="orders" element={<Orders />} />
+            <Route path="finance" element={<Finance />} />
           </Route>
         </Routes>
       </AuthProvider>

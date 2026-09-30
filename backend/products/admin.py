@@ -16,7 +16,8 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ["name", "category", "rating", "is_active", "total_stock"]
-    list_filter = ["category", "is_active", "badge"]
+    list_display = ["name", "category", "rating", "is_active", "is_premium", "total_stock"]
+    list_filter = ["category", "is_active", "is_premium", "badge"]
+    list_editable = ["is_premium"]
     search_fields = ["name", "description"]
     inlines = [WeightOptionInline]
