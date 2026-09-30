@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+:root {
+  --forest-green: #1f4d3c;
+  --forest-green-light: #2f6b52;
+  --honey-gold: #d9a441;
+}
+
+body {
+  background-color: #f6f5f2;
+}
