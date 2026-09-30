@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, MessageCircle, ArrowRight, Shield, Award, Droplets, CheckCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Star, ArrowRight, Shield, Award, Droplets, CheckCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useCatalog } from '../context/CatalogContext';
 
@@ -317,15 +317,6 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
               className="w-full sm:w-auto bg-forest-green hover:bg-warm-cream-light text-warm-cream font-bold px-8 py-4 rounded-full shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2"
             >
               <span>Call 0300 9501556</span>
-            </a>
-            <a
-              href="https://wa.me/923009501556?text=Hi%20co%20nut@co,%20I'm%20interested%20in%20wholesale%20rates."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold px-8 py-4 rounded-full shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2"
-            >
-              <MessageCircle size={20} className="fill-current" />
-              <span>WhatsApp Message</span>
             </a>
           </div>
 

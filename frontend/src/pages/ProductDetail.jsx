@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Star, ArrowLeft, Plus, Minus, MessageCircle, Truck, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Star, ArrowLeft, Plus, Minus, Truck, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const ProductDetail = ({ product, setActiveView, setSelectedCategory }) => {
@@ -42,18 +42,6 @@ const ProductDetail = ({ product, setActiveView, setSelectedCategory }) => {
     addToCart(product, quantity, selectedWeight);
     // Visual indicator: show alert or open cart
     alert(`Added ${quantity} x ${product.name} (${selectedWeight}) to your cart!`);
-  };
-
-  const handleWhatsAppOrder = () => {
-    const text = encodeURIComponent(
-      `Hi co nut@co! I would like to order:\n\n` +
-      `- Product: ${product.name}\n` +
-      `- Weight: ${selectedWeight}\n` +
-      `- Quantity: ${quantity}\n` +
-      `- Total Price: Rs. ${(price * quantity).toLocaleString()}\n\n` +
-      `Please confirm availability.`
-    );
-    window.open(`https://wa.me/923009501556?text=${text}`, '_blank');
   };
 
   return (
@@ -157,19 +145,12 @@ const ProductDetail = ({ product, setActiveView, setSelectedCategory }) => {
             </div>
 
             {/* Actions Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4">
+            <div className="pt-4">
               <button
                 onClick={handleAddToCart}
-                className="bg-forest-green text-warm-cream hover:bg-forest-green hover:text-warm-cream font-bold py-4 px-6 rounded-full shadow hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2"
+                className="w-full bg-forest-green text-warm-cream hover:bg-forest-green hover:text-warm-cream font-bold py-4 px-6 rounded-full shadow hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2"
               >
                 <span>Add to Shopping Cart</span>
-              </button>
-              <button
-                onClick={handleWhatsAppOrder}
-                className="bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-4 px-6 rounded-full shadow hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2"
-              >
-                <MessageCircle size={20} className="fill-current shrink-0" />
-                <span>Order via WhatsApp</span>
               </button>
             </div>
 
