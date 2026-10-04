@@ -5,7 +5,7 @@ import { placeOrder } from '../api/orders';
 import { ApiError } from '../utils/api';
 
 const Checkout = ({ setActiveView }) => {
-  const { cart, cartSubtotal, shippingFee, cartTotal, clearCart } = useCart();
+  const { cart, cartSubtotal, shippingFee, cartTotal, clearCart, removeFromCart } = useCart();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -112,7 +112,27 @@ const Checkout = ({ setActiveView }) => {
       clearCart();
     } catch (err) {
       if (err instanceof ApiError) {
-        setSubmitError(err.message);
+        // A weight option can disappear from under an already-added cart item
+        // (e.g. its price/stock was edited and the row was recreated with a
+        // new id). Rather than leaving the customer stuck on a cryptic
+        // "Product option 34 no longer exists" message with no way to
+        // recover from this screen, find and drop the stale item so they can
+        // just retry.
+        const staleMatch = /Product option (\d+) no longer exists/.exec(err.message);
+        if (staleMatch) {
+          const staleId = Number(staleMatch[1]);
+          const staleItem = cart.find((item) => item.weightOptionId === staleId);
+          if (staleItem) {
+            removeFromCart(staleItem.id, staleItem.weight);
+            setSubmitError(
+              `"${staleItem.name}" (${staleItem.weight}) is no longer available and was removed from your cart. Please review your order and try again.`
+            );
+          } else {
+            setSubmitError(err.message);
+          }
+        } else {
+          setSubmitError(err.message);
+        }
       } else {
         setSubmitError('Something went wrong placing your order. Please try again.');
       }
