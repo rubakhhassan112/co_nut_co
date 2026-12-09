@@ -4,18 +4,18 @@ from decimal import Decimal
 from django.db import transaction
 from rest_framework.exceptions import ValidationError
 
+from content.models import SiteSettings
 from products.models import WeightOption
 
 from .models import Order, OrderItem
 
-FREE_SHIPPING_THRESHOLD = Decimal("3000")
-FLAT_SHIPPING_FEE = Decimal("250")
-
 
 def calculate_shipping_fee(subtotal: Decimal) -> Decimal:
-    if subtotal == 0 or subtotal >= FREE_SHIPPING_THRESHOLD:
+    """Shipping rule comes from SiteSettings (editable in the admin dashboard)."""
+    site = SiteSettings.load()
+    if subtotal == 0 or subtotal >= site.free_shipping_threshold:
         return Decimal("0")
-    return FLAT_SHIPPING_FEE
+    return site.flat_shipping_fee
 
 
 @transaction.atomic
@@ -28,6 +28,9 @@ def create_order(*, customer_data: dict, cart_items: list[dict]) -> Order:
     """
     if not cart_items:
         raise ValidationError({"items": "Cart is empty."})
+
+    if customer_data.get("payment_method") == Order.PAYMENT_BANK and not SiteSettings.load().bank_transfer_enabled:
+        raise ValidationError({"payment_method": "Bank transfer is currently unavailable."})
 
     subtotal = Decimal("0")
     resolved_items = []

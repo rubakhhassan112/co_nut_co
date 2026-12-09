@@ -9,6 +9,7 @@ const CartDrawer = ({ isOpen, onClose, setActiveView }) => {
     removeFromCart, 
     cartSubtotal, 
     shippingFee, 
+    freeShippingThreshold,
     cartTotal 
   } = useCart();
 
@@ -133,7 +134,7 @@ const CartDrawer = ({ isOpen, onClose, setActiveView }) => {
                 </div>
                 {shippingFee > 0 && (
                   <p className="text-[11px] text-honey-gold-dark font-medium leading-none">
-                    * Add Rs. {(3000 - cartSubtotal).toLocaleString()} more for FREE shipping!
+                    * Add Rs. {(freeShippingThreshold - cartSubtotal).toLocaleString()} more for FREE shipping!
                   </p>
                 )}
                 <div className="flex justify-between text-base border-t border-slate-200 pt-3 text-slate-800">

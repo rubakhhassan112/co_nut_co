@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ShoppingBag, Menu, X, Phone, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useCatalog } from '../context/CatalogContext';
+import { digitsOnly } from '../utils/siteSettings';
 
 const Header = ({ activeView, onNavigate, toggleCartOpen, selectedCategory }) => {
   const { cartItemsCount } = useCart();
-  const { products, bestSellerCategories } = useCatalog();
+  const { products, bestSellerCategories, settings } = useCatalog();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -271,11 +272,11 @@ const Header = ({ activeView, onNavigate, toggleCartOpen, selectedCategory }) =>
             );
           })}
           <a 
-            href= "tel:+923268232156" 
+            href={`tel:+${digitsOnly(settings.phone)}`}
             className="flex items-center space-x-2 py-2 px-3 text-forest-green font-bold bg-[#faf8f5] rounded-md"
           >
             <Phone size={18} className="text-honey-gold" />
-            <span>Call Us: 0326 8232156</span>
+            <span>Call Us: {settings.phone}</span>
           </a>
         </div>
       )}

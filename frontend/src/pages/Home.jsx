@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Star, ArrowRight, Shield, Award, Droplets, CheckCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useCatalog } from '../context/CatalogContext';
+import { digitsOnly } from '../utils/siteSettings';
 
 const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
   const { addToCart } = useCart();
-  const { products, categories, testimonials, faqs, loading, error } = useCatalog();
+  const { products, categories, testimonials, faqs, settings, loading, error } = useCatalog();
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
   const featuredProducts = products.filter((product) => product.isPremium).slice(0, 4);
@@ -53,8 +54,8 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
             {/* Left: Text */}
             <div className="space-y-8 md:pr-8 text-left">
               <h1 className="font-family font-extrabold text-10xl sm:text-4xl md:text-4xl lg:text-6xl tracking-tight leading-normal text-brown-dark">
-                PREMIUM QUALITY
-                 <p>DRY FRUITS</p>
+                {settings.heroTitleTop}
+                 <p>{settings.heroTitleBottom}</p>
                 </h1>
                 <div className="inline-flex items-center space-x-2 bg-forest-green-dark/60 border border-forest-green-light px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold tracking-wide text-warm-cream">
                 <span className="flex h-2 w-2 relative">
@@ -66,7 +67,7 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
                 
 
               <p className="text-base md:text-lg text-warm-cream/90 max-w-xl font-light">
-                Handpicked goodness from Pakistan's finest orchards and farms. Nourishing your life, naturally.
+                {settings.heroSubtitle}
               </p>
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mt-2">
@@ -313,10 +314,10 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4 relative z-10">
             <a
-              href="tel:+923268232156"
+              href={`tel:+${digitsOnly(settings.phone)}`}
               className="w-full sm:w-auto bg-forest-green hover:bg-warm-cream-light text-warm-cream font-bold px-8 py-4 rounded-full shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2"
             >
-              <span>Call 0326 8232156</span>
+              <span>Call {settings.phone}</span>
             </a>
           </div>
 

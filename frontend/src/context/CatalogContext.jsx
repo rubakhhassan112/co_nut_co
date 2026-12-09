@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { fetchCategories, fetchProducts } from '../api/products';
-import { fetchFaqs, fetchTestimonials } from '../api/content';
+import { fetchFaqs, fetchSiteSettings, fetchTestimonials } from '../api/content';
+import { DEFAULT_SETTINGS } from '../utils/siteSettings';
 
 const CatalogContext = createContext();
 
@@ -27,6 +28,7 @@ export const CatalogProvider = ({ children }) => {
   const [products, setProducts] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
   const [faqs, setFaqs] = useState([]);
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -34,16 +36,18 @@ export const CatalogProvider = ({ children }) => {
     setLoading(true);
     setError(null);
     try {
-      const [cats, prods, testis, faqList] = await Promise.all([
+      const [cats, prods, testis, faqList, siteSettings] = await Promise.all([
         fetchCategories(),
         fetchProducts(),
         fetchTestimonials(),
         fetchFaqs(),
+        fetchSiteSettings().catch(() => DEFAULT_SETTINGS),
       ]);
       setCategories([ALL_CATEGORY, ...cats]);
       setProducts(prods);
       setTestimonials(testis);
       setFaqs(faqList);
+      setSettings(siteSettings);
     } catch (err) {
       setError(err.message || 'Failed to load storefront data.');
     } finally {
@@ -61,12 +65,13 @@ export const CatalogProvider = ({ children }) => {
       products,
       testimonials,
       faqs,
+      settings,
       bestSellerCategories,
       loading,
       error,
       refetch: loadCatalog,
     }),
-    [categories, products, testimonials, faqs, loading, error]
+    [categories, products, testimonials, faqs, settings, loading, error]
   );
 
   return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;

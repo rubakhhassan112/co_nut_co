@@ -1,7 +1,11 @@
 import React from 'react';
 import { Mail, Phone, MapPin, ShieldCheck, Truck, RefreshCw, Sparkles } from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
+import { digitsOnly } from '../utils/siteSettings';
 
 const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
+  const { settings, categories } = useCatalog();
+  const footerCategories = categories.filter((cat) => cat.id !== 'all').slice(0, 4);
   
   const handleCategoryClick = (category) => {
     setActiveView('shop');
@@ -79,7 +83,7 @@ const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
             </span>
           </div>
           <p className="text-sm text-forest-green/85 leading-relaxed">
-            Delivering premium quality Pakistan dry fruits & nuts to your doorstep.
+            {settings.footerTagline}
           <p>Pure Natural Trusted</p>
           </p>
           
@@ -94,11 +98,9 @@ const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
         <div>
           <h3 className="text-Gold font-bold text-sm tracking-wider uppercase mb-4">Shop Collections</h3>
           <ul className="space-y-2 text-sm text-forest-green/80">
-            <li><button onClick={() => handleCategoryClick('almonds')} className="hover:text-honey-gold transition-colors">Premium Almonds</button></li>
-            <li><button onClick={() => handleCategoryClick('walnuts')} className="hover:text-honey-gold transition-colors">Gilgit Walnuts</button></li>
-            
-            <li><button onClick={() => handleCategoryClick('honey')} className="hover:text-honey-gold transition-colors">Pure Wild Honey</button></li>
-            <li><button onClick={() => handleCategoryClick('berries')} className="hover:text-honey-gold transition-colors">Berries & Cherries</button></li>
+            {footerCategories.map((cat) => (
+              <li key={cat.id}><button onClick={() => handleCategoryClick(cat.id)} className="hover:text-honey-gold transition-colors">{cat.name}</button></li>
+            ))}
           </ul>
         </div>
 
@@ -122,18 +124,22 @@ const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
             <li className="flex items-start space-x-2">
               <Phone size={18} className="text-honey-gold shrink-0 mt-0.5" />
               <div>
-                <a href="tel:+923268232156" className="hover:text-honey-gold transition-colors font-semibold block">+92 326 8232156</a>
+                <a href={`tel:+${digitsOnly(settings.phone)}`} className="hover:text-honey-gold transition-colors font-semibold block">{settings.phone}</a>
                 <span className="text-xs text-forest-green-dark/60">(Calls)</span>
               </div>
             </li>
-            <li className="flex items-center space-x-2">
-              <Mail size={18} className="text-forest-green shrink-0" />
-              <a href="mailto:hello@co nut@co.pk" className="hover:text-honey-gold transition-colors">hello@co nut@co.pk</a>
-            </li>
-            <li className="flex items-start space-x-2">
-              <MapPin size={18} className="text-honey-gold shrink-0 mt-0.5" />
-              <span>Sourced from Chitral. Deliveries dispatched from Rawalpindi & Islamabad warehouses.</span>
-            </li>
+            {settings.email && (
+              <li className="flex items-center space-x-2">
+                <Mail size={18} className="text-forest-green shrink-0" />
+                <a href={`mailto:${settings.email}`} className="hover:text-honey-gold transition-colors">{settings.email}</a>
+              </li>
+            )}
+            {settings.addressText && (
+              <li className="flex items-start space-x-2">
+                <MapPin size={18} className="text-honey-gold shrink-0 mt-0.5" />
+                <span>{settings.addressText}</span>
+              </li>
+            )}
           </ul>
         </div>
 
@@ -141,7 +147,7 @@ const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
 
       {/* Copyright */}
       <div className="bg-warm-cream/100 py-6 px-4 border-t border-forest-green/45 text-center text-xs text-forest-green/70">
-        <p>© {new Date().getFullYear()} co nut@co. All rights reserved. Sourced organically from Chitral, Pakistan.</p>
+        <p>© {new Date().getFullYear()} {settings.storeName}. All rights reserved. Sourced organically from Chitral, Pakistan.</p>
       </div>
 
     </footer>

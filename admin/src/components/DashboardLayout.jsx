@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Package, Tags, ShoppingBag, Wallet, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, Tags, ShoppingBag, Wallet, Settings as SettingsIcon, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const navItems = [
@@ -9,6 +9,7 @@ const navItems = [
   { to: '/categories', label: 'Categories', icon: Tags },
   { to: '/orders', label: 'Orders', icon: ShoppingBag },
   { to: '/finance', label: 'Finance', icon: Wallet },
+  { to: '/settings', label: 'Settings', icon: SettingsIcon },
 ];
 
 export default function DashboardLayout() {

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useCatalog } from './CatalogContext';
 
 const CartContext = createContext();
 
@@ -11,6 +12,7 @@ export const useCart = () => {
 };
 
 export const CartProvider = ({ children }) => {
+  const { settings } = useCatalog();
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem('conut_cart');
     return savedCart ? JSON.parse(savedCart) : [];
@@ -80,8 +82,9 @@ export const CartProvider = ({ children }) => {
   const cartSubtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const cartItemsCount = cart.reduce((count, item) => count + item.quantity, 0);
   
-  // Shipping fee is free over Rs. 3000, otherwise Rs. 250
-  const shippingFee = cartSubtotal >= 3000 || cartSubtotal === 0 ? 0 : 250;
+  // Shipping rule comes from the backend site settings (the server re-validates it on checkout)
+  const freeShippingThreshold = settings.freeShippingThreshold;
+  const shippingFee = cartSubtotal >= freeShippingThreshold || cartSubtotal === 0 ? 0 : settings.flatShippingFee;
   const cartTotal = cartSubtotal + shippingFee;
 
   return (
@@ -95,6 +98,7 @@ export const CartProvider = ({ children }) => {
         cartSubtotal,
         cartItemsCount,
         shippingFee,
+        freeShippingThreshold,
         cartTotal,
       }}
     >

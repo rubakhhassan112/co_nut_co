@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { useCatalog } from '../context/CatalogContext';
+import { digitsOnly } from '../utils/siteSettings';
 import { CreditCard, CheckCircle, MessageCircle, ArrowLeft, Truck } from 'lucide-react';
 import { placeOrder } from '../api/orders';
 import { ApiError } from '../utils/api';
 
 const Checkout = ({ setActiveView }) => {
-  const { cart, cartSubtotal, shippingFee, cartTotal, clearCart, removeFromCart } = useCart();
+  const { cart, cartSubtotal, shippingFee, freeShippingThreshold, cartTotal, clearCart, removeFromCart } = useCart();
+  const { settings } = useCatalog();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -40,7 +43,7 @@ const Checkout = ({ setActiveView }) => {
     if (!formData.name.trim()) errors.name = 'Full name is required';
     if (!formData.phone.trim()) errors.phone = 'Phone number is required';
     else if (!/^\d{10,12}$/.test(formData.phone.replace(/[\s-]/g, ''))) {
-      errors.phone = 'Please enter a valid phone number (e.g. 03268232156)';
+      errors.phone = 'Please enter a valid phone number (e.g. 03001234567)';
     }
     if (!formData.address.trim()) errors.address = 'Shipping address is required';
     if (!formData.city.trim()) errors.city = 'City is required';
@@ -144,7 +147,7 @@ const Checkout = ({ setActiveView }) => {
   const handleOpenWhatsApp = () => {
     if (placedOrderSummary) {
       const encodedMsg = encodeURIComponent(placedOrderSummary.message);
-      window.open(`https://wa.me/923268232156?text=${encodedMsg}`, '_blank');
+      window.open(`https://wa.me/${digitsOnly(settings.whatsappNumber)}?text=${encodedMsg}`, '_blank');
     }
   };
 
@@ -370,40 +373,42 @@ const Checkout = ({ setActiveView }) => {
                 </div>
               </label>
 
-              {/* Bank Transfer Option */}
-              <label className={`flex items-start p-4 rounded-xl border cursor-pointer transition-all ${formData.paymentMethod === 'bank' ? 'border-forest-green bg-forest-green/5' : 'border-slate-200 hover:border-slate-300'}`}>
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="bank"
-                  checked={formData.paymentMethod === 'bank'}
-                  onChange={handleInputChange}
-                  className="mt-1 text-forest-green focus:ring-forest-green shrink-0"
-                />
-                <div className="ml-3 text-sm">
-                  <span className="font-bold text-slate-800 block">Bank Transfer (Pre-paid)</span>
-                  <span className="text-xs text-slate-500 block mt-0.5">Pay via Bank/EasyPaisa/JazzCash before dispatch.</span>
-                </div>
-              </label>
+              {/* Bank Transfer Option (only when enabled in site settings) */}
+              {settings.bankTransferEnabled && (
+                <label className={`flex items-start p-4 rounded-xl border cursor-pointer transition-all ${formData.paymentMethod === 'bank' ? 'border-forest-green bg-forest-green/5' : 'border-slate-200 hover:border-slate-300'}`}>
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="bank"
+                    checked={formData.paymentMethod === 'bank'}
+                    onChange={handleInputChange}
+                    className="mt-1 text-forest-green focus:ring-forest-green shrink-0"
+                  />
+                  <div className="ml-3 text-sm">
+                    <span className="font-bold text-slate-800 block">Bank Transfer (Pre-paid)</span>
+                    <span className="text-xs text-slate-500 block mt-0.5">Pay via Bank/EasyPaisa/JazzCash before dispatch.</span>
+                  </div>
+                </label>
+              )}
 
             </div>
           </div>
 
           {/* Bank details info box (only if bank transfer is selected) */}
-          {formData.paymentMethod === 'bank' && (
+          {settings.bankTransferEnabled && formData.paymentMethod === 'bank' && (
             <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-xs text-slate-600 space-y-2.5 animate-fade-in">
               <p className="font-bold text-forest-green text-sm flex items-center space-x-1.5">
                 <CreditCard size={16} />
                 <span>Our Bank Account Details:</span>
               </p>
               <div className="space-y-1">
-                <p><strong>Bank:</strong> Habib Bank Limited (HBL)</p>
-                <p><strong>Account Title:</strong> co nut@co Organic Store</p>
-                <p><strong>Account Number:</strong> 1234-5678-9012-34</p>
-                <p><strong>IBAN:</strong> PK00HABB0012345678901234</p>
+                {settings.bankName && <p><strong>Bank:</strong> {settings.bankName}</p>}
+                {settings.bankAccountTitle && <p><strong>Account Title:</strong> {settings.bankAccountTitle}</p>}
+                {settings.bankAccountNumber && <p><strong>Account Number:</strong> {settings.bankAccountNumber}</p>}
+                {settings.bankIban && <p><strong>IBAN:</strong> {settings.bankIban}</p>}
               </div>
               <p className="text-honey-gold-dark font-semibold">
-                * Note: Please make the transfer and send the receipt screenshot on WhatsApp (+92 326 8232156) along with your order details to verify shipment.
+                * Note: Please make the transfer and send the receipt screenshot on WhatsApp ({settings.whatsappNumber}) along with your order details to verify shipment.
               </p>
             </div>
           )}
@@ -459,7 +464,7 @@ const Checkout = ({ setActiveView }) => {
             {shippingFee > 0 && (
               <div className="bg-[#faf8f5] p-3 rounded-xl border border-slate-100 flex items-center space-x-2 text-xs text-slate-500">
                 <Truck size={16} className="text-honey-gold shrink-0" />
-                <span>Add Rs. {(3000 - cartSubtotal).toLocaleString()} more items for Free Delivery!</span>
+                <span>Add Rs. {(freeShippingThreshold - cartSubtotal).toLocaleString()} more items for Free Delivery!</span>
               </div>
             )}
             
