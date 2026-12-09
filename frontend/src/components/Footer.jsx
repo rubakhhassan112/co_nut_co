@@ -122,7 +122,7 @@ const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
             <li className="flex items-start space-x-2">
               <Phone size={18} className="text-honey-gold shrink-0 mt-0.5" />
               <div>
-                <a href="tel:+923009501556" className="hover:text-honey-gold transition-colors font-semibold block">+92 300 9501556</a>
+                <a href="tel:+923268232156" className="hover:text-honey-gold transition-colors font-semibold block">+92 326 8232156</a>
                 <span className="text-xs text-forest-green-dark/60">(Calls)</span>
               </div>
             </li>

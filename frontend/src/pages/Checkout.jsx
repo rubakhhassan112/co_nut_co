@@ -40,7 +40,7 @@ const Checkout = ({ setActiveView }) => {
     if (!formData.name.trim()) errors.name = 'Full name is required';
     if (!formData.phone.trim()) errors.phone = 'Phone number is required';
     else if (!/^\d{10,12}$/.test(formData.phone.replace(/[\s-]/g, ''))) {
-      errors.phone = 'Please enter a valid phone number (e.g. 03009501556)';
+      errors.phone = 'Please enter a valid phone number (e.g. 03268232156)';
     }
     if (!formData.address.trim()) errors.address = 'Shipping address is required';
     if (!formData.city.trim()) errors.city = 'City is required';
@@ -144,7 +144,7 @@ const Checkout = ({ setActiveView }) => {
   const handleOpenWhatsApp = () => {
     if (placedOrderSummary) {
       const encodedMsg = encodeURIComponent(placedOrderSummary.message);
-      window.open(`https://wa.me/923009501556?text=${encodedMsg}`, '_blank');
+      window.open(`https://wa.me/923268232156?text=${encodedMsg}`, '_blank');
     }
   };
 
@@ -403,7 +403,7 @@ const Checkout = ({ setActiveView }) => {
                 <p><strong>IBAN:</strong> PK00HABB0012345678901234</p>
               </div>
               <p className="text-honey-gold-dark font-semibold">
-                * Note: Please make the transfer and send the receipt screenshot on WhatsApp (+92 300 9501556) along with your order details to verify shipment.
+                * Note: Please make the transfer and send the receipt screenshot on WhatsApp (+92 326 8232156) along with your order details to verify shipment.
               </p>
             </div>
           )}

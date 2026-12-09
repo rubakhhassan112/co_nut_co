@@ -271,11 +271,11 @@ const Header = ({ activeView, onNavigate, toggleCartOpen, selectedCategory }) =>
             );
           })}
           <a 
-            href= "tel:+923009501556" 
+            href= "tel:+923268232156" 
             className="flex items-center space-x-2 py-2 px-3 text-forest-green font-bold bg-[#faf8f5] rounded-md"
           >
             <Phone size={18} className="text-honey-gold" />
-            <span>Call Us: 0300 9501556</span>
+            <span>Call Us: 0326 8232156</span>
           </a>
         </div>
       )}

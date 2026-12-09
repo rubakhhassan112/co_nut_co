@@ -313,10 +313,10 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4 relative z-10">
             <a
-              href="tel:+923009501556"
+              href="tel:+923268232156"
               className="w-full sm:w-auto bg-forest-green hover:bg-warm-cream-light text-warm-cream font-bold px-8 py-4 rounded-full shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2"
             >
-              <span>Call 0300 9501556</span>
+              <span>Call 0326 8232156</span>
             </a>
           </div>
 
