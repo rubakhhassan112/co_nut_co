@@ -114,7 +114,7 @@ const Header = ({ activeView, onNavigate, toggleCartOpen, selectedCategory }) =>
             className="flex items-center space-x-2 cursor-pointer group"
           >
             <div className="w-21 h-21 rounded-full overflow-hidden bg flex items-center justify-center shadow-md">
-              <img src="public/logo 15.png" alt="Co Nut & Co" className="w-full h-full object-cover" />
+              <img src="/logo 15.png" alt="Co Nut & Co" className="w-full h-full object-cover" />
             </div>
             <span className="font-display font-extrabold text-2xl tracking-tight text-forest-green group-hover:text-forest-green transition-colors duration-200"></span>
           </div>

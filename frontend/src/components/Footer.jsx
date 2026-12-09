@@ -72,7 +72,7 @@ const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
             <div className="w-21 h-20 rounded-full bg-white flex items-center justify-center text-xl font-bold">
-               <img src="public/logo 15.png"></img>
+               <img src="/logo 15.png"></img>
             </div>
             <span className="font-display font-extrabold text-xl tracking-tight text-white"> 
               
