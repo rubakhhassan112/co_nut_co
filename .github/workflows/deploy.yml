@@ -1,0 +1,67 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            admin/package-lock.json
+
+      - name: Build storefront
+        working-directory: frontend
+        run: npm ci && npm run build
+        env:
+          VITE_API_BASE_URL: https://api.conutandco.com/api/v1
+
+      - name: Build admin
+        working-directory: admin
+        run: npm ci && npm run build
+        env:
+          VITE_API_BASE_URL: https://api.conutandco.com/api/v1
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload frontends
+        run: |
+          T="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          rsync -az --delete frontend/dist/ $T:/var/www/conutandco/store/
+          rsync -az --delete admin/dist/    $T:/var/www/conutandco/admin/
+
+      - name: Upload backend (keeps prod .env, database, venv)
+        run: |
+          rsync -az \
+            --exclude 'venv/' --exclude '.env' --exclude 'db.sqlite3' \
+            --exclude '__pycache__/' --exclude '*.pyc' --exclude 'staticfiles/' \
+            backend/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/conutandco/backend/"
+
+      - name: Install, migrate, restart
+        run: |
+          ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" bash -s <<'REMOTE'
+          set -euo pipefail
+          cd /var/www/conutandco/backend
+          [ -d venv ] || python3 -m venv venv
+          set -a; . ./.env; set +a
+          venv/bin/pip install -q -r requirements.txt
+          venv/bin/python manage.py migrate --noinput
+          venv/bin/python manage.py collectstatic --noinput
+          sudo systemctl restart conutandco
+          REMOTE
