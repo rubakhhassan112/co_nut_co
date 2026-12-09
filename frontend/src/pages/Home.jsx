@@ -53,7 +53,7 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
             {/* Left: Text */}
             <div className="space-y-8 md:pr-8 text-left">
               <h1 className="font-family font-extrabold text-10xl sm:text-4xl md:text-4xl lg:text-6xl tracking-tight leading-normal text-brown-dark">
-                PAKISTANI
+                PREMIUM QUALITY
                  <p>DRY FRUITS</p>
                 </h1>
                 <div className="inline-flex items-center space-x-2 bg-forest-green-dark/60 border border-forest-green-light px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold tracking-wide text-warm-cream">
@@ -88,7 +88,7 @@ const Home = ({ setActiveView, setSelectedCategory, setSelectedProduct }) => {
               <div className="w-full max-w-25xl page-bg">
                 <img
                   src="/image-8.png"
-                  alt="Bowl of Pakistani dry fruits"
+                  alt="Bowl of premium quality dry fruits"
                   loading="eager"
                   className="hero-blend-img w-full h-full"
                 />

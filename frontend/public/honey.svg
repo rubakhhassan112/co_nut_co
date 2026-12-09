@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dfb8"/><stop offset="1" stop-color="#e2b877"/>
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc83d"/><stop offset="0.55" stop-color="#e8921a"/><stop offset="1" stop-color="#b9650d"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a3414"/><stop offset=".5" stop-color="#7d4d22"/><stop offset="1" stop-color="#4a2a0f"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="520" rx="150" ry="22" fill="#000" opacity=".15"/>
+  <!-- jar body -->
+  <path d="M185 190 Q165 215 165 260 L165 470 Q165 515 215 515 L385 515 Q435 515 435 470 L435 260 Q435 215 415 190 Z" fill="url(#honey)"/>
+  <path d="M185 190 Q165 215 165 260 L165 470 Q165 515 215 515 L385 515 Q435 515 435 470 L435 260 Q435 215 415 190 Z" fill="url(#glass)"/>
+  <!-- label -->
+  <rect x="205" y="320" width="190" height="110" rx="14" fill="#fff6e3" opacity=".94"/>
+  <text x="300" y="368" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#5a3414">HONEY</text>
+  <text x="300" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="16" letter-spacing="3" fill="#8a5a22">PURE &amp; NATURAL</text>
+  <!-- lid -->
+  <rect x="180" y="138" width="240" height="56" rx="12" fill="url(#lid)"/>
+  <rect x="180" y="138" width="240" height="14" rx="7" fill="#fff" opacity=".12"/>
+  <!-- highlight -->
+  <path d="M190 250 Q186 330 192 450" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".35" fill="none"/>
+  <!-- drip -->
+  <path d="M232 194 Q232 226 244 226 Q256 226 256 194 Z" fill="#f2a31f"/>
+  <circle cx="244" cy="238" r="8" fill="#f2a31f"/>
+</svg>
