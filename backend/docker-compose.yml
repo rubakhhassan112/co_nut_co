@@ -1,0 +1,13 @@
+# Production backend container. PostgreSQL stays on the host (127.0.0.1:5432),
+# so the container uses the host network. Secrets come from ./.env on the server.
+services:
+  web:
+    build: .
+    image: conutandco-web:latest
+    restart: unless-stopped
+    network_mode: host
+    user: "${DEPLOY_UID:-1000}:${DEPLOY_GID:-1000}"
+    env_file: .env
+    volumes:
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
