@@ -62,7 +62,7 @@ jobs:
           docker compose build
           docker compose run --rm web python manage.py migrate --noinput
           docker compose run --rm web python manage.py collectstatic --noinput
-          docker compose up -d
+          docker compose up -d --force-recreate
           sleep 5
           curl -fsS -H "Host: api.conutandco.com" http://127.0.0.1:8001/api/v1/categories/ > /dev/null
           docker image prune -f > /dev/null
