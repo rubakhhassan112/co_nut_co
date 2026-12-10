@@ -60,8 +60,8 @@ jobs:
           cd /var/www/conutandco/backend
           export DEPLOY_UID=$(id -u) DEPLOY_GID=$(id -g)
           docker compose build
-          docker compose run --rm web python manage.py migrate --noinput
-          docker compose run --rm web python manage.py collectstatic --noinput
+          docker compose run --rm -T web python manage.py migrate --noinput < /dev/null
+          docker compose run --rm -T web python manage.py collectstatic --noinput < /dev/null
           docker compose up -d --force-recreate
           sleep 5
           curl -fsS -H "Host: api.conutandco.com" http://127.0.0.1:8001/api/v1/categories/ > /dev/null
