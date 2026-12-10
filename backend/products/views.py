@@ -1,5 +1,6 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters, viewsets
+from rest_framework.pagination import PageNumberPagination
 
 from api.permissions import IsStaffOrReadOnly
 
@@ -19,6 +20,13 @@ class CategoryViewSet(viewsets.ModelViewSet):
     lookup_field = "slug"
 
 
+class ProductPagination(PageNumberPagination):
+    # The storefront and dashboard load the whole catalogue at once, so they
+    # ask for more than the global default of 20.
+    page_size_query_param = "page_size"
+    max_page_size = 500
+
+
 class ProductViewSet(viewsets.ModelViewSet):
     """
     /api/v1/products/            GET (public list), POST (staff)
@@ -28,6 +36,7 @@ class ProductViewSet(viewsets.ModelViewSet):
     queryset = Product.objects.select_related("category").prefetch_related("weight_options")
     permission_classes = [IsStaffOrReadOnly]
     lookup_field = "slug"
+    pagination_class = ProductPagination
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_fields = ["category__slug", "is_active", "badge"]
     search_fields = ["name", "description", "badge"]
