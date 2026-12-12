@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../utils/api';
 
@@ -65,9 +65,6 @@ export default function Login() {
           </button>
         </form>
 
-        <p className="text-center text-xs text-slate-400">
-          No account yet? <Link to="/register" className="text-[#1f4d3c] font-bold">Create one</Link>
-        </p>
       </div>
     </div>
   );

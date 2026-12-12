@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import FAQ, SiteSettings, Testimonial
+from .models import ActivityLog, FAQ, SiteSettings, Testimonial
 
 
 class TestimonialSerializer(serializers.ModelSerializer):
@@ -28,3 +28,11 @@ class SiteSettingsSerializer(serializers.ModelSerializer):
         if enabled and not (number or iban):
             raise serializers.ValidationError("Enter an account number or IBAN before enabling bank transfer.")
         return attrs
+
+
+class ActivityLogSerializer(serializers.ModelSerializer):
+    action_label = serializers.CharField(source="get_action_display", read_only=True)
+
+    class Meta:
+        model = ActivityLog
+        fields = ["id", "username", "action", "action_label", "target", "summary", "changes", "ip_address", "created_at"]

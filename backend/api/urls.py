@@ -11,7 +11,7 @@ from rest_framework.routers import DefaultRouter
 
 from accounts.views import LoginView, MeView, RegisterView
 from api.views import ImageUploadView
-from content.views import FAQViewSet, SiteSettingsView, TestimonialViewSet
+from content.views import ActivityLogListView, FAQViewSet, SiteSettingsView, TestimonialViewSet
 from orders.views import OrderViewSet
 from products.views import CategoryViewSet, ProductViewSet
 from rest_framework_simplejwt.views import TokenRefreshView
@@ -29,6 +29,7 @@ urlpatterns = [
     path("auth/login/", LoginView.as_view(), name="auth-login"),
     path("auth/login/refresh/", TokenRefreshView.as_view(), name="auth-login-refresh"),
     path("auth/me/", MeView.as_view(), name="auth-me"),
+    path("activity/", ActivityLogListView.as_view(), name="activity-log"),
     path("site-settings/", SiteSettingsView.as_view(), name="site-settings"),
     path("upload/image/", ImageUploadView.as_view(), name="upload-image"),
 ]

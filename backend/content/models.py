@@ -90,3 +90,43 @@ class SiteSettings(models.Model):
 
     def __str__(self):
         return "Site settings"
+
+
+class ActivityLog(models.Model):
+    """One entry per thing that happens in the admin portal (or a customer order)."""
+
+    LOGIN = "login"
+    LOGIN_FAILED = "login_failed"
+    CREATE = "create"
+    UPDATE = "update"
+    DELETE = "delete"
+    ORDER_PLACED = "order_placed"
+    ORDER_UPDATE = "order_update"
+    SETTINGS = "settings"
+    ACCOUNT = "account"
+    ACTION_CHOICES = [
+        (LOGIN, "Login"),
+        (LOGIN_FAILED, "Failed login"),
+        (CREATE, "Created"),
+        (UPDATE, "Edited"),
+        (DELETE, "Deleted"),
+        (ORDER_PLACED, "Order placed"),
+        (ORDER_UPDATE, "Order updated"),
+        (SETTINGS, "Settings"),
+        (ACCOUNT, "Account"),
+    ]
+
+    user = models.ForeignKey("accounts.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="activity")
+    username = models.CharField(max_length=150, blank=True)  # kept even if the account is later deleted
+    action = models.CharField(max_length=20, choices=ACTION_CHOICES)
+    target = models.CharField(max_length=200, blank=True)
+    summary = models.CharField(max_length=300)
+    changes = models.JSONField(default=dict, blank=True)  # {field: [old, new]}
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self):
+        return f"{self.created_at:%Y-%m-%d %H:%M} {self.username or 'system'}: {self.summary}"

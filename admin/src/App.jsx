@@ -11,6 +11,7 @@ import Categories from './pages/Categories';
 import Orders from './pages/Orders';
 import Finance from './pages/Finance';
 import Settings from './pages/Settings';
+import Activity from './pages/Activity';
 
 function App() {
   return (
@@ -18,7 +19,6 @@ function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
           <Route
             path="/"
             element={
@@ -33,6 +33,8 @@ function App() {
             <Route path="orders" element={<Orders />} />
             <Route path="finance" element={<Finance />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="activity" element={<Activity />} />
+            <Route path="register" element={<Register />} />
           </Route>
         </Routes>
       </AuthProvider>

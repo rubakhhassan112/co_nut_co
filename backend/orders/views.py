@@ -4,6 +4,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from api.permissions import IsStaffOnly
+from content.activity import diff, log_activity, snapshot
+from content.models import ActivityLog
 
 from .models import Order
 from .serializers import CreateOrderSerializer, OrderSerializer, OrderStatusUpdateSerializer
@@ -51,12 +53,22 @@ class OrderViewSet(mixins.CreateModelMixin,
             },
             cart_items=data["items"],
         )
+        log_activity(
+            request, ActivityLog.ORDER_PLACED,
+            f"New order {order.order_number}: {order.customer_name}, {order.city}, Rs. {order.total:.0f}",
+            order.order_number, user=None, username="customer",
+        )
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["patch"], permission_classes=[IsStaffOnly])
     def status(self, request, pk=None):
         order = self.get_object()
+        before = snapshot(order)
         serializer = OrderStatusUpdateSerializer(order, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
+        changes = {k: v for k, v in diff(before, snapshot(order)).items() if k in ("status", "whatsapp_verified")}
+        if changes:
+            parts = [f"{k.replace('_', ' ')} {v[0]} -> {v[1]}" for k, v in changes.items()]
+            log_activity(request, ActivityLog.ORDER_UPDATE, f"Order {order.order_number}: " + ", ".join(parts), order.order_number, changes)
         return Response(OrderSerializer(order).data)

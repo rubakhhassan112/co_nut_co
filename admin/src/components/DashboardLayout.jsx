@@ -1,7 +1,8 @@
 import React from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Package, Tags, ShoppingBag, Wallet, Settings as SettingsIcon, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, Tags, ShoppingBag, Wallet, Settings as SettingsIcon, History, UserPlus, LogOut, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useOrderAlerts } from '../hooks/useOrderAlerts';
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -10,11 +11,15 @@ const navItems = [
   { to: '/orders', label: 'Orders', icon: ShoppingBag },
   { to: '/finance', label: 'Finance', icon: Wallet },
   { to: '/settings', label: 'Settings', icon: SettingsIcon },
+  { to: '/activity', label: 'Activity', icon: History, adminOnly: true },
+  { to: '/register', label: 'Add team member', icon: UserPlus, adminOnly: true },
 ];
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pending, toasts, dismiss } = useOrderAlerts();
+  const items = navItems.filter((i) => !i.adminOnly || user?.is_admin);
 
   const handleLogout = () => {
     logout();
@@ -29,7 +34,7 @@ export default function DashboardLayout() {
           <p className="text-xs text-white/60">Inventory Portal</p>
         </div>
         <nav className="flex-1 px-3 py-4 space-y-1">
-          {navItems.map(({ to, label, icon: Icon, end }) => (
+          {items.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
@@ -42,6 +47,9 @@ export default function DashboardLayout() {
             >
               <Icon size={18} />
               {label}
+              {to === '/orders' && pending > 0 && (
+                <span className="ml-auto bg-amber-400 text-[#1f4d3c] text-[11px] font-extrabold px-2 py-0.5 rounded-full">{pending}</span>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -64,6 +72,15 @@ export default function DashboardLayout() {
           <Outlet />
         </div>
       </main>
+
+      <div className="fixed bottom-4 right-4 z-50 space-y-2 w-80">
+        {toasts.map((t) => (
+          <div key={t.id} className="bg-white border border-amber-200 shadow-lg rounded-xl p-3 text-sm text-slate-700 flex gap-2 items-start">
+            <NavLink to="/orders" onClick={() => dismiss(t.id)} className="flex-1 font-semibold">{t.text}</NavLink>
+            <button onClick={() => dismiss(t.id)} className="text-slate-400 hover:text-slate-700"><X size={14} /></button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

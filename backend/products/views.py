@@ -4,6 +4,8 @@ from rest_framework.pagination import PageNumberPagination
 
 from api.permissions import IsStaffOrReadOnly
 
+from content.activity import ActivityLogMixin
+
 from .models import Category, Product
 from .serializers import (
     CategorySerializer,
@@ -13,7 +15,7 @@ from .serializers import (
 )
 
 
-class CategoryViewSet(viewsets.ModelViewSet):
+class CategoryViewSet(ActivityLogMixin, viewsets.ModelViewSet):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
     permission_classes = [IsStaffOrReadOnly]
@@ -27,7 +29,7 @@ class ProductPagination(PageNumberPagination):
     max_page_size = 500
 
 
-class ProductViewSet(viewsets.ModelViewSet):
+class ProductViewSet(ActivityLogMixin, viewsets.ModelViewSet):
     """
     /api/v1/products/            GET (public list), POST (staff)
     /api/v1/products/{slug}/     GET (public detail), PUT/PATCH/DELETE (staff)

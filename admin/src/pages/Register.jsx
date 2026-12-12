@@ -19,7 +19,7 @@ export default function Register() {
     try {
       await register(form);
       setSuccess(true);
-      setTimeout(() => navigate('/login'), 1200);
+      setTimeout(() => navigate('/'), 1200);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Registration failed.');
     } finally {
@@ -32,11 +32,11 @@ export default function Register() {
       <div className="w-full max-w-sm bg-white rounded-3xl shadow-sm border border-slate-100 p-8 space-y-6">
         <div className="text-center space-y-1">
           <h1 className="font-bold text-xl text-[#1f4d3c]">co nut & co</h1>
-          <p className="text-slate-400 text-sm">Create Inventory Portal Account</p>
+          <p className="text-slate-400 text-sm">Add a team member</p>
         </div>
 
         {success ? (
-          <p className="text-center text-sm text-green-600 font-semibold">Account created! Redirecting to login...</p>
+          <p className="text-center text-sm text-green-600 font-semibold">Account created! Redirecting...</p>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
             <input required placeholder="Username" value={form.username} onChange={handleChange('username')}
@@ -64,7 +64,7 @@ export default function Register() {
         )}
 
         <p className="text-center text-xs text-slate-400">
-          Already have an account? <Link to="/login" className="text-[#1f4d3c] font-bold">Log in</Link>
+          <Link to="/" className="text-[#1f4d3c] font-bold">Back to dashboard</Link>
         </p>
       </div>
     </div>
