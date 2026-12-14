@@ -90,7 +90,7 @@ export default function Settings() {
       )}
 
       <Section title="Contact" description="Used for the call buttons and WhatsApp orders. Use international format.">
-        {text('phone', 'Phone (calls)', 'e.g. +92 326 8232156')}
+        {text('phone', 'Phone (calls)', 'e.g. +92 326 8292153')}
         {text('whatsapp_number', 'WhatsApp number', 'Customers send their order details here.')}
         {text('email', 'Email', 'Leave empty to hide it from the footer.', { type: 'email' })}
         {text('address_text', 'Address / sourcing line', 'Shown in the footer.')}

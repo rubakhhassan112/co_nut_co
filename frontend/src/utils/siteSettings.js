@@ -19,7 +19,7 @@ export const DEFAULT_SETTINGS = {
   bankIban: '',
 };
 
-// "+92 326 8232156" -> "923268232156" (for tel: and wa.me links)
+// "+92 326 8292153" -> "923268292153" (for tel: and wa.me links)
 export const digitsOnly = (value) => (value || '').replace(/\D/g, '');
 
 export function normalizeSiteSettings(api) {

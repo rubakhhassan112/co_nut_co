@@ -55,10 +55,10 @@ class SiteSettings(models.Model):
         default="Sourced from Chitral. Deliveries dispatched from Rawalpindi & Islamabad warehouses.",
     )
 
-    # Contact (international format, e.g. +92 326 8232156)
-    phone = models.CharField(max_length=30, default="+92 326 8232156", help_text="Shown for calls, e.g. +92 326 8232156")
+    # Contact (international format, e.g. +92 326 8292153)
+    phone = models.CharField(max_length=30, default="+92 326 8292153", help_text="Shown for calls, e.g. +92 326 8292153")
     whatsapp_number = models.CharField(
-        max_length=30, default="+92 326 8232156", help_text="Orders are sent to this WhatsApp number."
+        max_length=30, default="+92 326 8292153", help_text="Orders are sent to this WhatsApp number."
     )
     email = models.EmailField(blank=True)
 
