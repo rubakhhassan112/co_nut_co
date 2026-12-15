@@ -7,6 +7,7 @@ import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
 import Checkout from './pages/Checkout';
+import Policies from './pages/Policies';
 import { CartProvider } from './context/CartContext';
 import { CatalogProvider } from './context/CatalogContext';
 
@@ -16,11 +17,13 @@ function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [pendingSection, setPendingSection] = useState(null);
+  const [activePolicy, setActivePolicy] = useState('privacy');
 
   const toggleCartOpen = () => setCartOpen(prev => !prev);
   const closeCart = () => setCartOpen(false);
 
-  const navigateTo = ({ view = 'home', category, sectionId, product } = {}) => {
+  const navigateTo = ({ view = 'home', category, sectionId, product, policy } = {}) => {
+    if (policy) setActivePolicy(policy);
     // Header dropdown se seedha product detail page par jane ke liye.
     if (product) {
       setSelectedProduct(product);
@@ -85,6 +88,8 @@ function App() {
         );
       case 'checkout':
         return <Checkout setActiveView={setActiveView} />;
+      case 'policy':
+        return <Policies policy={activePolicy} onNavigate={navigateTo} />;
       default:
         return (
           <Home

@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail, Phone, MapPin, ShieldCheck, Truck, RefreshCw, Sparkles } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { digitsOnly } from '../utils/siteSettings';
+import { POLICY_LINKS } from '../pages/Policies';
 
 const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
   const { settings, categories } = useCatalog();
@@ -112,8 +113,9 @@ const Footer = ({ setActiveView, setSelectedCategory, onNavigate }) => {
             <li><button onClick={() => scrollToSection('faqs')} className="hover:text-honey-gold transition-colors">FAQs</button></li>
             <li><button onClick={() => scrollToSection('about')} className="hover:text-honey-gold transition-colors">About Our Organic Sourcing</button></li>
             <li><button onClick={() => scrollToSection('contact')} className="hover:text-honey-gold transition-colors">Contact Support</button></li>
-            <li><span className="text-warm-cream/50 cursor-not-allowed">Privacy Policy</span></li>
-            <li><span className="text-warm-cream/50 cursor-not-allowed">Terms & Conditions</span></li>
+            {POLICY_LINKS.map((l) => (
+              <li key={l.id}><button onClick={() => onNavigate({ view: 'policy', policy: l.id })} className="hover:text-honey-gold transition-colors text-left">{l.label}</button></li>
+            ))}
           </ul>
         </div>
 
